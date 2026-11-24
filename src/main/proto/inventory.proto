@@ -1,0 +1,16 @@
+syntax = "proto3";
+package shadowman.inventory.v1;
+option java_package = "com.shadowman.inventory.proto";
+option java_multiple_files = true;
+
+service InventoryService {
+  rpc CheckStock (StockRequest) returns (StockReply);
+  rpc ReserveStock (ReserveRequest) returns (ReserveReply);
+  rpc ReleaseStock (ReleaseRequest) returns (ReleaseReply);
+}
+message StockRequest   { string sku = 1; }
+message StockReply     { string sku = 1; int32 available = 2; }
+message ReserveRequest { string order_id = 1; string sku = 2; int32 quantity = 3; }
+message ReserveReply   { bool reserved = 1; string reservation_id = 2; string reason = 3; }
+message ReleaseRequest { string reservation_id = 1; }
+message ReleaseReply   { bool released = 1; }
